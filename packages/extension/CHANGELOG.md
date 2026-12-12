@@ -1,6 +1,6 @@
 # Change Log
 
-## [0.1.0] - Unreleased
+## [0.1.0] - [12.12.2026]
 
 - Initial release (unofficial; not affiliated with FBK).
 - Bundled third-party license notices in `ThirdPartyNotices.txt`.
