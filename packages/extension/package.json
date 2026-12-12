@@ -1,0 +1,298 @@
+{
+    "name": "nuxmv-language-support",
+    "displayName": "nuXmv Language Support (Unofficial)",
+    "description": "Unofficial nuXmv / NuSMV language support: syntax highlighting, diagnostics, completion, navigation, and model checking with your own nuXmv installation. Not affiliated with or endorsed by FBK.",
+    "icon": "images/logo.png",
+    "version": "0.1.0",
+    "publisher": "Soaibuzzaman",
+    "license": "MIT",
+    "author": {
+        "name": "Soaibuzzaman"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/soaibsafi/nuxmv-langium.git",
+        "directory": "packages/extension"
+    },
+    "bugs": {
+        "url": "https://github.com/soaibsafi/nuxmv-langium/issues"
+    },
+    "homepage": "https://github.com/soaibsafi/nuxmv-langium#readme",
+    "keywords": [
+        "nuxmv",
+        "nusmv",
+        "smv",
+        "model checking",
+        "formal methods",
+        "ltl",
+        "ctl"
+    ],
+    "type": "module",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Linters",
+        "Other"
+    ],
+    "activationEvents": [
+        "onLanguage:nu-xmv"
+    ],
+    "main": "./out/extension/main.cjs",
+    "contributes": {
+        "languages": [
+            {
+                "id": "nu-xmv",
+                "aliases": [
+                    "nuXmv",
+                    "NuXMV",
+                    "NuSMV"
+                ],
+                "extensions": [
+                    ".smv",
+                    ".xmv"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "nu-xmv",
+                "scopeName": "source.nuxmv",
+                "path": "syntaxes/nu-xmv.tmLanguage.json"
+            }
+        ],
+        "semanticTokenScopes": [
+            {
+                "language": "nu-xmv",
+                "scopes": {
+                    "property": [
+                        "variable.other.property.nuxmv",
+                        "variable.other.property"
+                    ],
+                    "property:declaration": [
+                        "entity.name.variable.nuxmv",
+                        "entity.name.variable"
+                    ],
+                    "parameter": [
+                        "variable.parameter.nuxmv",
+                        "variable.parameter"
+                    ],
+                    "function": [
+                        "entity.name.function.nuxmv",
+                        "entity.name.function"
+                    ],
+                    "enumMember": [
+                        "constant.other.enum.nuxmv",
+                        "constant.other.enum"
+                    ]
+                }
+            }
+        ],
+        "configuration": {
+            "title": "nuXmv",
+            "properties": {
+                "nuxmv.enableLsp": {
+                    "type": "boolean",
+                    "default": true,
+                    "order": 0,
+                    "description": "Enable the nuXmv language server (diagnostics, completion, hover, navigation, semantic highlighting). Syntax highlighting and running models work without it."
+                },
+                "nuxmv.executablePath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Path to the nuXmv (or NuSMV) executable. Leave empty to use 'nuXmv' on PATH, or 'nuXmv.exe' on Windows.",
+                    "order": 1,
+                    "scope": "machine-overridable",
+                    "markdownDescription": "Path to the nuXmv (or NuSMV) executable."
+                },
+                "nuxmv.timeout": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0,
+                    "order": 2,
+                    "markdownDescription": "Stop a nuXmv run after this many seconds. `0` disables the timeout."
+                },
+                "nuxmv.run.disableCounterexamples": {
+                    "type": "boolean",
+                    "default": false,
+                    "order": 10,
+                    "markdownDescription": "Do not print counterexamples for failing specifications (`-dcx`)."
+                },
+                "nuxmv.run.coneOfInfluence": {
+                    "type": "boolean",
+                    "default": false,
+                    "order": 11,
+                    "markdownDescription": "Enable cone of influence reduction (`-coi`)."
+                },
+                "nuxmv.run.dynamicReordering": {
+                    "type": "boolean",
+                    "default": false,
+                    "order": 12,
+                    "markdownDescription": "Enable dynamic BDD variable reordering (`-dynamic`)."
+                },
+                "nuxmv.run.bmc": {
+                    "type": "boolean",
+                    "default": false,
+                    "order": 13,
+                    "markdownDescription": "Check LTL specifications with SAT-based bounded model checking instead of BDDs (`-bmc`)."
+                },
+                "nuxmv.run.bmcLength": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0,
+                    "order": 14,
+                    "markdownDescription": "Maximum BMC problem bound (`-bmc_length`). `0` uses the nuXmv default. Only used when `#nuxmv.run.bmc#` is enabled."
+                },
+                "nuxmv.run.verbosity": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 5,
+                    "order": 15,
+                    "markdownDescription": "Verbosity level (`-v`). `0` disables verbose output."
+                },
+                "nuxmv.run.sourceScript": {
+                    "type": "string",
+                    "default": "",
+                    "order": 16,
+                    "markdownDescription": "Optional command script to execute (`-source`), for engines only available as interactive commands (e.g. `check_invar_ic3`, `msat_check_ltlspec_bmc`). Relative paths resolve against the model's folder. End the script with `quit`, or the run will wait until the timeout."
+                },
+                "nuxmv.defaultRunArgs": {
+                    "type": "array",
+                    "default": [],
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Additional command-line arguments passed to nuXmv after the options above and before the model file, for example [\"-n\", \"0\"].",
+                    "order": 17
+                },
+                "nuxmv.revealRunOutput": {
+                    "type": "string",
+                    "enum": [
+                        "always",
+                        "onFailure",
+                        "never"
+                    ],
+                    "default": "always",
+                    "description": "When to reveal the nuXmv Run output channel after running a model.",
+                    "order": 20
+                },
+                "nuxmv.disableSemanticChecksOnLargeFiles": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Disable nuXmv language-server semantic checks for files above the configured line threshold.",
+                    "order": 30
+                },
+                "nuxmv.semanticChecksMaxLines": {
+                    "type": "number",
+                    "default": 10000,
+                    "minimum": 1,
+                    "description": "Maximum line count for nuXmv language-server semantic checks when large-file semantic checks are disabled.",
+                    "order": 31
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "nuxmv.runCurrent",
+                "title": "Run Current Model",
+                "category": "nuXmv",
+                "icon": "$(play)"
+            },
+            {
+                "command": "nuxmv.stop",
+                "title": "Stop Run",
+                "category": "nuXmv",
+                "icon": "$(debug-stop)"
+            },
+            {
+                "command": "nuxmv.runCurrentInTerminal",
+                "title": "Run Current Model in Terminal",
+                "category": "nuXmv"
+            },
+            {
+                "command": "nuxmv.createTerminal",
+                "title": "New Interactive Shell",
+                "category": "nuXmv"
+            },
+            {
+                "command": "nuxmv.restartServer",
+                "title": "Restart Language Server",
+                "category": "nuXmv"
+            },
+            {
+                "command": "nuxmv.openSettings",
+                "title": "Open Settings",
+                "category": "nuXmv"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "nuxmv.runCurrent",
+                    "when": "editorLangId == nu-xmv"
+                },
+                {
+                    "command": "nuxmv.runCurrentInTerminal",
+                    "when": "editorLangId == nu-xmv"
+                },
+                {
+                    "command": "nuxmv.stop",
+                    "when": "nuxmv.running"
+                }
+            ],
+            "editor/title": [
+                {
+                    "command": "nuxmv.runCurrent",
+                    "when": "editorLangId == nu-xmv && !nuxmv.running",
+                    "group": "navigation"
+                },
+                {
+                    "command": "nuxmv.stop",
+                    "when": "editorLangId == nu-xmv && nuxmv.running",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "nuxmv.createTerminal",
+                "key": "ctrl+i",
+                "mac": "cmd+i",
+                "when": "editorLangId == nu-xmv"
+            },
+            {
+                "command": "nuxmv.runCurrent",
+                "key": "ctrl+r",
+                "mac": "cmd+r",
+                "when": "editorLangId == nu-xmv"
+            }
+        ]
+    },
+    "scripts": {
+        "clean": "shx rm -fr *.tsbuildinfo out syntaxes",
+        "vscode:prepublish": "npm run build",
+        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/nu-xmv.tmLanguage.json ./syntaxes/nu-xmv.tmLanguage.json",
+        "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
+        "build:clean": "npm run clean && npm run build",
+        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\"",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@se-buw/nu-xmv-language": "0.1.0",
+        "langium": "~4.1.0",
+        "vscode-languageclient": "~9.0.1",
+        "vscode-languageserver": "~9.0.1"
+    },
+    "devDependencies": {
+        "@types/vscode": "~1.67.0",
+        "concurrently": "~8.2.1",
+        "esbuild": "~0.25.5",
+        "vitest": "~3.1.3"
+    },
+    "vsce": {
+        "dependencies": false
+    }
+}

@@ -1,0 +1,11 @@
+**
+!out/extension/main.cjs
+!out/language/main.cjs
+!syntaxes/**
+!images/logo.png
+!language-configuration.json
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!ThirdPartyNotices.txt

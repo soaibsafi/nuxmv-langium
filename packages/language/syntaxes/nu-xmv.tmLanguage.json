@@ -1,0 +1,340 @@
+{
+  "name": "nuXmv",
+  "scopeName": "source.nuxmv",
+  "fileTypes": [
+    "smv",
+    "xmv"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#module-declarations"
+    },
+    {
+      "include": "#module-instantiations"
+    },
+    {
+      "include": "#specifications"
+    },
+    {
+      "include": "#define-declarations"
+    },
+    {
+      "include": "#variable-declarations"
+    },
+    {
+      "include": "#enum-blocks"
+    },
+    {
+      "include": "#word-literals"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#language-constants"
+    },
+    {
+      "include": "#section-keywords"
+    },
+    {
+      "include": "#type-keywords"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#temporal-operators"
+    },
+    {
+      "include": "#word-operators"
+    },
+    {
+      "include": "#symbol-operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "builtins": {
+      "patterns": [
+        {
+          "match": "\\b(init|next|word1|bool|toint|abs|max|min|sin|cos|exp|tan|ln|pow|asin|acos|atan|sqrt|floor|extend|resize|sizeof|swconst|uwconst|count|READ|WRITE|CONSTARRAY|typeof|time_until|time_since)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.nuxmv"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "begin": "/--",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.nuxmv"
+            }
+          },
+          "end": "--/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.nuxmv"
+            }
+          },
+          "name": "comment.block.nuxmv"
+        },
+        {
+          "begin": "--",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.nuxmv"
+            }
+          },
+          "end": "$",
+          "name": "comment.line.double-dash.nuxmv"
+        }
+      ]
+    },
+    "define-declarations": {
+      "patterns": [
+        {
+          "match": "^\\s*([A-Za-z_][A-Za-z0-9_$#-]*)\\s*(:=)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.define.nuxmv"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.nuxmv"
+            }
+          }
+        }
+      ]
+    },
+    "enum-blocks": {
+      "patterns": [
+        {
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.enumeration.begin.nuxmv"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.enumeration.end.nuxmv"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#word-literals"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "match": "\\b(TRUE|FALSE)\\b",
+              "name": "constant.language.boolean.nuxmv"
+            },
+            {
+              "match": "\\b[A-Za-z_][A-Za-z0-9_$#-]*\\b",
+              "name": "constant.other.enum.nuxmv"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.comma.nuxmv"
+            }
+          ]
+        }
+      ]
+    },
+    "language-constants": {
+      "patterns": [
+        {
+          "match": "\\b(TRUE|FALSE)\\b",
+          "name": "constant.language.boolean.nuxmv"
+        },
+        {
+          "match": "\\bself\\b",
+          "name": "variable.language.self.nuxmv"
+        },
+        {
+          "match": "\\bpi\\b",
+          "name": "constant.language.pi.nuxmv"
+        },
+        {
+          "match": "\\+oo\\b",
+          "name": "constant.language.infinity.nuxmv"
+        }
+      ]
+    },
+    "module-declarations": {
+      "patterns": [
+        {
+          "match": "\\b(MODULE)\\s+([A-Za-z_][A-Za-z0-9_$#-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.section.module.nuxmv"
+            },
+            "2": {
+              "name": "entity.name.type.module.nuxmv"
+            }
+          }
+        }
+      ]
+    },
+    "module-instantiations": {
+      "patterns": [
+        {
+          "match": "\\b(process)\\s+([A-Za-z_][A-Za-z0-9_$#-]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.nuxmv"
+            },
+            "2": {
+              "name": "entity.name.type.module.reference.nuxmv"
+            }
+          }
+        },
+        {
+          "match": "(:)\\s*([A-Za-z_][A-Za-z0-9_$#-]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.nuxmv"
+            },
+            "2": {
+              "name": "entity.name.type.module.reference.nuxmv"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b[fF]'[0-9]+/[0-9]+|\\b[0-9]+\\.[0-9]+(?:[eE][+-]?[0-9]+)?\\b|\\b[0-9]+[eE][+-]?[0-9]+\\b",
+          "name": "constant.numeric.real.nuxmv"
+        },
+        {
+          "match": "\\b[0-9]+\\b",
+          "name": "constant.numeric.integer.nuxmv"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()\\[\\],.;]",
+          "name": "punctuation.separator.nuxmv"
+        },
+        {
+          "match": "[:{}]",
+          "name": "punctuation.definition.nuxmv"
+        }
+      ]
+    },
+    "section-keywords": {
+      "patterns": [
+        {
+          "match": "\\b(ASSIGN|COMPASSION|COMPUTE|CONSTANTS|DEFINE|FAIRNESS|FROZENVAR|FUN|INIT|INVAR|ISA|IVAR|JUSTICE|MIRROR|MODULE|PRED|TRANS|URGENT|VAR)\\b",
+          "name": "keyword.control.section.nuxmv"
+        },
+        {
+          "match": "@TIME_DOMAIN\\b",
+          "name": "keyword.control.directive.time-domain.nuxmv"
+        }
+      ]
+    },
+    "specifications": {
+      "patterns": [
+        {
+          "match": "\\b(CTLSPEC|INVARSPEC|LTLSPEC|PARSYNTH|PSLSPEC|SPEC)\\b",
+          "name": "keyword.control.specification.nuxmv"
+        },
+        {
+          "match": "\\b(NAME)\\s+([A-Za-z_][A-Za-z0-9_$#-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.name.nuxmv"
+            },
+            "2": {
+              "name": "entity.name.section.specification.nuxmv"
+            }
+          }
+        },
+        {
+          "match": "\\b(MIN|MAX)\\b",
+          "name": "keyword.operator.compute.nuxmv"
+        },
+        {
+          "match": "\\b(PARSYNTH|VALID|SAT|MONOPOS|MONONEG)\\b",
+          "name": "keyword.control.specification.nuxmv"
+        }
+      ]
+    },
+    "symbol-operators": {
+      "patterns": [
+        {
+          "match": ":=|<->|->|!=|<=|>=|<<|>>|::|\\.\\.|[!&|=<>+\\-*/?]",
+          "name": "keyword.operator.symbol.nuxmv"
+        }
+      ]
+    },
+    "temporal-operators": {
+      "patterns": [
+        {
+          "match": "\\b(ABF|ABG|AF|AG|AX|BU|EBF|EBG|EF|EG|EX|A|E|F|G|H|O|S|T|U|V|X|Y|Z)\\b",
+          "name": "keyword.operator.temporal.nuxmv"
+        },
+        {
+          "match": "@[FO]\\b|\\b(at_next|at_last)\\b",
+          "name": "keyword.operator.temporal.at.nuxmv"
+        }
+      ]
+    },
+    "type-keywords": {
+      "patterns": [
+        {
+          "match": "\\b(array|boolean|Clock|clock|Integer|integer|of|process|Real|real|signed|unsigned|word)\\b",
+          "name": "storage.type.nuxmv"
+        }
+      ]
+    },
+    "variable-declarations": {
+      "patterns": [
+        {
+          "match": "^\\s*(?!(?:TRUE|FALSE)\\b)([A-Za-z_][A-Za-z0-9_$#-]*)\\s*:(?!=)",
+          "captures": {
+            "1": {
+              "name": "entity.name.variable.declaration.nuxmv"
+            }
+          }
+        }
+      ]
+    },
+    "word-literals": {
+      "patterns": [
+        {
+          "match": "\\b0(?:u|s)?(?:b|B|o|O|_|d|D|h|H)[0-9]*_[A-Fa-f0-9]+\\b",
+          "name": "constant.numeric.word.nuxmv"
+        }
+      ]
+    },
+    "word-operators": {
+      "patterns": [
+        {
+          "match": "\\b(in|mod|union|xnor|xor)\\b",
+          "name": "keyword.operator.word.nuxmv"
+        },
+        {
+          "match": "\\b(case|esac)\\b",
+          "name": "keyword.control.case.nuxmv"
+        }
+      ]
+    }
+  }
+}

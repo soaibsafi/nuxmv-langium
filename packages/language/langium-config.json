@@ -1,0 +1,14 @@
+{
+    "projectName": "NuXmv",
+    "languages": [
+        {
+            "id": "nu-xmv",
+            "grammar": "src/nu-xmv.langium",
+            "fileExtensions": [
+                ".smv",
+                ".xmv"
+            ]
+        }
+    ],
+    "out": "src/generated"
+}
